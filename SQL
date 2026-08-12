@@ -1,0 +1,127 @@
+CREATE TABLE account (
+    id_account INT AUTO_INCREMENT PRIMARY KEY,
+    username_account VARCHAR(40) NOT NULL,
+    email_address VARCHAR(40) NOT NULL,
+    password_account VARCHAR(97) NOT NULL,
+    salt_account VARCHAR(256) NOT NULL
+);
+
+CREATE TABLE concert (
+    concert_id INT AUTO_INCREMENT PRIMARY KEY,
+    concert_name VARCHAR(100) NOT NULL,
+    concert_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    description TEXT,
+    venue VARCHAR(100) NOT NULL,
+    img_concert VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    del_concert BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE tickets (
+    ticket_id INT AUTO_INCREMENT PRIMARY KEY,
+    concert_id INT NOT NULL,
+    ticket_type VARCHAR(50) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    available_quantity INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (concert_id) REFERENCES concert(concert_id) ON DELETE CASCADE
+);
+
+CREATE TABLE booking (
+    booking_id VARCHAR(5) NOT NULL,
+    id_account INT NOT NULL,
+    ticket_id INT NOT NULL,
+    booking_date DATETIME NOT NULL,
+    number_of_tickets INT NOT NULL,
+    booking_status ENUM('pending', 'completed', 'cancelled') NOT NULL DEFAULT 'pending',
+    PRIMARY KEY (booking_id, ticket_id),
+    FOREIGN KEY (id_account) REFERENCES account(id_account) ON DELETE CASCADE,
+    FOREIGN KEY (ticket_id) REFERENCES tickets(ticket_id) ON DELETE CASCADE
+);
+
+CREATE TABLE payment (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    booking_id VARCHAR(5) NOT NULL,
+    payment_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    amount DECIMAL(10,2) NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    payment_status ENUM('pending', 'completed', 'failed') NOT NULL DEFAULT 'pending',
+    FOREIGN KEY (booking_id) REFERENCES booking(booking_id) ON DELETE CASCADE
+);
+
+
+
+
+CREATE TABLE notification (
+    notification_id INT AUTO_INCREMENT PRIMARY KEY,
+    payment_id INT NOT NULL,
+    message TEXT NOT NULL,
+    notification_type ENUM('info', 'warning', 'error') NOT NULL,
+    read_status BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (payment_id) REFERENCES payment(payment_id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) 
+    ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE orderdetail (
+    order_id INT,
+    keygame VARCHAR(255),
+    game_id INT,
+    -- quantity INT DEFAULT 1,
+    PRIMARY KEY (order_id, keygame),
+    FOREIGN KEY (order_id) REFERENCES orders(order_id) 
+    ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (keygame) REFERENCES keygames(keygame) 
+    ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (game_id) REFERENCES games(game_id) 
+    ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+
+CREATE TABLE booking (
+    booking_id INT PRIMARY KEY AUTO_INCREMENT,
+    account_id INT NOT NULL,  -- ผู้จอง
+    concert_id INT NOT NULL,  -- คอนเสิร์ตที่จอง
+    total_price DECIMAL(10,2) NOT NULL,  -- ราคารวมของคำสั่งจอง
+    status ENUM('pending', 'paid', 'cancelled') DEFAULT 'pending',  -- สถานะการจอง
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- เวลาที่จอง
+    FOREIGN KEY (account_id) REFERENCES account(account_id) 
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (concert_id) REFERENCES concerts(concert_id) 
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE booking_detail (
+    booking_id INT NOT NULL,  -- อ้างอิงคำสั่งจอง
+    ticket_id INT NOT NULL,  -- ที่นั่งที่ถูกจอง
+    quantity INT NOT NULL DEFAULT 1,  -- ✅ เพิ่มจำนวนที่สั่งซื้อ
+    price DECIMAL(10,2) NOT NULL,  -- ราคาตั๋วที่นั่งนี้
+    PRIMARY KEY (booking_id, ticket_id),  -- ใช้คีย์รวม (Composite Key)
+    FOREIGN KEY (booking_id) REFERENCES booking(booking_id) 
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (ticket_id) REFERENCES tickets(ticket_id) 
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+
+CREATE TABLE payment (
+    payment_id INT PRIMARY KEY AUTO_INCREMENT,
+    booking_id INT NOT NULL,
+    payment_status ENUM('pending', 'success', 'failed') DEFAULT 'pending',
+    payment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    payment_method ENUM('credit_card', 'paypal', 'bank_transfer') NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (booking_id) REFERENCES booking(booking_id) 
+        ON UPDATE CASCADE ON DELETE CASCADE
+);

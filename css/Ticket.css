@@ -1,0 +1,171 @@
+.concert-list-container {
+  min-height: 450px;
+}
+.concert-list {
+  padding: 40px 0 40px 0;
+}
+.concert-list-bage {
+  width: 100%;
+}
+.concert-list-bage .col-lg-4 {
+  padding-right: 5px;
+}
+.concert-list-bage .item {
+  background-color: #1B181A;
+  border-radius: 15px;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 15px !important;
+}
+
+.concert-list-bage .item .col-5 {
+  padding-right: 0px;
+}
+.concert-list-bage .item .col-7 {
+  padding-left: 0px;
+}
+.concert-list-bage .item .recom-detail-box {
+  background-color: transparent !important;
+  padding-left: 0.7rem;
+  position: relative;
+}
+.concert-list-bage .item .recom-detail-box .concert-date, .concert-list-bage .item .recom-detail-box .concert-local, .concert-list-bage .item .recom-detail-box .concert-title {
+  padding-left: 0;
+}
+.concert-list-bage .item .recom-detail-box .concert-local {
+  padding-top: 0.3rem;
+}
+
+.concert-list-bage .item img {
+  border-radius: 15px;
+}
+
+.concert-list {
+  padding-top: 30px;
+}
+.concert-list-items .con-img-box.sold-out {
+  position: relative;
+  background: #000;
+  
+}
+.concert-list-items .con-img-box.sold-out .img-thumb {
+  opacity: 0.7;
+}
+.concert-list-items .con-img-box.sold-out .img-sold-out {
+  width: 100%;
+  position: absolute;
+  top: 32%;
+  left: 0;
+}
+.-loading {
+  color: white;
+  font-weight: 400;
+}
+@media (max-width: 1024px) {
+.concert-list {
+    padding-top: 25px;
+}
+.concert-list-items .con-img-box.sold-out {
+    border-radius: 4px;
+}
+.concert-list .concert-list-items .item {
+    padding: 5px;
+    margin: 0;
+}
+}
+@media screen and (min-width: 0) and (max-width: 480px) and (max-aspect-ratio: 4/3) {
+.concert-list  .box {
+    display: flex;
+}
+.concert-list  .box .con-img-box {
+    width: 40%;
+}
+.concert-list  .box .hover {
+    width: 60%;
+    display: block;
+}
+.concert-list  .recom-detail-box {
+    height: 100%;
+}
+.concert-list .concert-list-items .recom-detail-box .concert-btn {
+    position: absolute;
+    bottom: 11px;
+    padding: 0 0.82em;
+    height: auto;
+}
+.concert-list-bage .item .recom-detail-box .post-button {
+    border-top: none;
+    padding-top: 20px;
+}
+.concert-list .concert-list-items .recom-detail-box .concert-date {
+    padding-top: 5px;
+}
+.concert-list-bage .item img {
+    margin-top: 0.5rem;
+}
+.concert-list-bage .item .col-5 {
+    padding-left: 0.5rem;
+}
+}
+
+@media (max-width: 1024px) {
+.filter-group-date {
+    padding: 6px 10px;
+    margin: 2px 3px;
+}
+}
+/* important */
+.concert-list-bage .item .recom-detail-box .post-button {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: #3d3d3d dotted 1.5px;
+}  
+.concert-title{
+  height: 45px;
+  overflow: hidden;
+  line-height: 1.1;
+  padding: 4px 8px 0px 8px;
+  color: #ffffff;
+  font-size: auto; 
+}
+
+.concert-date{
+  color: #33fb21;
+  font-size: .9rem;
+}
+.concert-local{
+  color: violet;
+  font-size: .89rem;
+}
+.concert-btn{
+  background-color: red;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  text-align: center;
+  padding: 8px 0px; 
+}
+.concert-list-bage .item .recom-detail-box .concert-btn {
+  display: inline-block;
+  padding: 0.2rem 1rem;
+  border-radius: 15px;
+  
+}
+
+._icon-d, .icon-n {
+  background-repeat: no-repeat;
+  background-position: 50%;
+  background-size: 100%;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+}
+.icon-time {
+  background-image: url(https://www.theconcert.com/assets/images/icon/icon-time.svg);
+}
+.icon-cal {
+  background-image: url(https://www.theconcert.com/assets/images/icon/icon-carlendar.svg);
+}
+.icon-location {
+  background-image: url(https://www.theconcert.com/assets/images/icon/icon-location.svg);
+}
+
