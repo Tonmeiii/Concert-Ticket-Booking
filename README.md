@@ -7,7 +7,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/PHP-FFE4EC?style=for-the-badge&logo=php&logoColor=FF6F91&labelColor=FFB6C1" />
   <img src="https://img.shields.io/badge/MySQL-FFE4EC?style=for-the-badge&logo=mysql&logoColor=FF6F91&labelColor=FFB6C1" />
-  <img src="https://img.shields.io/badge/JavaScript-FFE4EC?style=for-the-badge&logo=javascript&logoColor=FF6F91&labelColor=FFB6C1" />
+  <img src="https://img.shields.io/badge/JavaScript-FFE4EC?style=for-the-badge&logo=javascript&logoColor=FF6F91&labelColor=FFB6C1"/>
 </p>
 
 
