@@ -38,7 +38,7 @@
 
 ## 🛠️ Tech Stack
 
-**🌷 Frontend**
+**🌷 Frontend **
 
 <p>
   <img src="https://img.shields.io/badge/HTML5-FFE4EC?style=for-the-badge&logo=html5&logoColor=FF6F91&labelColor=FFB6C1" />
@@ -46,7 +46,7 @@
   <img src="https://img.shields.io/badge/JavaScript-FFE4EC?style=for-the-badge&logo=javascript&logoColor=FF6F91&labelColor=FFB6C1" />
 </p>
 
-**🍡 Backend & Database**
+**🍡 Backend & Database **
 
 <p>
   <img src="https://img.shields.io/badge/PHP-FFE4EC?style=for-the-badge&logo=php&logoColor=FF6F91&labelColor=FFC1CC" />
